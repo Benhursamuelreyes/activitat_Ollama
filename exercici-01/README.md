@@ -27,9 +27,9 @@
 
 | Temperatura | Resposta 1 | Resposta 2 | Resposta 3 |
 | :- | :- | :- | :- |
-| 0 | | | |
-| 0.8 | | | |
-| 1.5 | | | |
+| 0 |Estratègia |Estratègia |Estratègia |
+| 0.8 |Estratègia |Entremet |Il·lusió |
+| 1.5 |Estratègia |Odisseu |Resistència |
 
 ## Segona prova: una pregunta amb una sola resposta
 
@@ -43,24 +43,24 @@
 
 | Temperatura | Resposta 1 | Resposta 2 | Resposta 3 |
 | :- | :- | :- | :- |
-| 0 | | | |
-| 1.5 | | | |
+| 0 |París |París |París |
+| 1.5 |París |París |París |
 
 ## Preguntes
 
 1. Mireu la taula 1. Les tres respostes amb temperatura 0 són iguals? Per què? Compteu les lletres de la paraula: en té més de 10? Que sempre surti la mateixa paraula vol dir que sigui correcta?
 
-   **Resposta:**
+   **Resposta:** Sí, les tres respostes són iguals perquè amb temperatura 0 el model tria sempre el token més probable, i per això és determinista. "Estratègia" té exactament 10 lletres, no més de 10, així que no compleix la condició. Que surti sempre la mateixa paraula no vol dir que sigui correcta: el model és previsible, però s'equivoca igual cada vegada.
 
 2. Què passa quan pugeu la temperatura? Surten paraules diferents? N'hi ha alguna que no tingui més de 10 lletres o que no sembli una paraula real?
 
-   **Resposta:**
+   **Resposta:** En pujar la temperatura surten paraules diferents. Moltes no compleixen la condició: "Entremet" (8), "Il·lusió" (7) i "Odisseu" (7) tenen menys d'11 lletres. "Odisseu" és un nom propi i "Entremet" no és la forma catalana correcta (seria "entremès"). Només "Resistència" (11 lletres) és correcta. Amb més temperatura hi ha més varietat, però també més errors.
 
 3. Mireu la taula 2. Les respostes sobre la capital canvien tant com les de la paraula quan puja la temperatura? Per què creieu que la temperatura hi té tan poc efecte? (Pista: quantes respostes correctes té cada pregunta? La temperatura només dona varietat quan el model dubta entre diverses opcions.)
 
-   **Resposta:**
+   **Resposta:** En pujar la temperatura surten paraules diferents. Moltes no compleixen la condició: "Entremet" (8), "Il·lusió" (7) i "Odisseu" (7) tenen menys d'11 lletres. "Odisseu" és un nom propi i "Entremet" no és la forma catalana correcta (seria "entremès"). Només "Resistència" (11 lletres) és correcta. Amb més temperatura hi ha més varietat, però també més errors.
 
 4. Amb les vostres paraules: què fa el paràmetre `temperature`?
 
-   **Resposta:**
+   **Resposta:** La temperatura controla quanta aleatorietat fa servir el model quan tria la paraula següent. Amb temperatura 0 tria sempre la més probable: és previsible però no necessàriament correcte. Amb temperatura alta, les opcions menys probables tenen més possibilitats de sortir: hi ha més varietat i creativitat, però també més errors. No fa el model més intel·ligent; només canvia com tria entre les opcions que ja té.
 
