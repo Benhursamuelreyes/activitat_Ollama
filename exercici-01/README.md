@@ -4,8 +4,6 @@
 
 **Predicció (abans de començar):** què creieu que passarà amb les respostes quan pugeu la temperatura?
 
-**La vostra predicció:**
-
 ## Primera prova: una paraula
 
 1. Inicieu el model i fixeu la temperatura a 0:
@@ -58,7 +56,7 @@
 
 3. Mireu la taula 2. Les respostes sobre la capital canvien tant com les de la paraula quan puja la temperatura? Per què creieu que la temperatura hi té tan poc efecte? (Pista: quantes respostes correctes té cada pregunta? La temperatura només dona varietat quan el model dubta entre diverses opcions.)
 
-   **Resposta:** En pujar la temperatura surten paraules diferents. Moltes no compleixen la condició: "Entremet" (8), "Il·lusió" (7) i "Odisseu" (7) tenen menys d'11 lletres. "Odisseu" és un nom propi i "Entremet" no és la forma catalana correcta (seria "entremès"). Només "Resistència" (11 lletres) és correcta. Amb més temperatura hi ha més varietat, però també més errors.
+   **Resposta:** No. A la taula 2 sempre surt "París", tant amb temperatura 0 com amb 1.5, mentre que a la taula 1 la paraula canviava gairebé a cada resposta. La diferència és que la pregunta de la capital només té una resposta correcta: el model està tan segur de "París" que les altres opcions tenen una probabilitat gairebé nul·la, i pujar la temperatura no les fa prou probables per sortir. En canvi, hi ha moltes paraules catalanes llargues, així que el model dubta entre moltes opcions i la temperatura sí que hi té efecte.
 
 4. Amb les vostres paraules: què fa el paràmetre `temperature`?
 
