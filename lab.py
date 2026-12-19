@@ -1,0 +1,31 @@
+import argparse
+import ollama
+import sys
+
+def main():
+    parser = argparse.ArgumentParser(description="Genera text amb el model gemma3:4b.")
+
+    parser.add_argument("prompt", type=str, help="El prompt a generar.")
+    parser.add_argument("--vegades", type=int, default=5, help="Número de vegades a generar el prompt.")
+    parser.add_argument("--temperature", type=float, default=1.0, help="Temperatura per a la generació.")
+
+    if len(sys.argv) == 1:
+        parser.print_help()
+        sys.exit(0)
+
+    args = parser.parse_args()
+
+    print(f"Prompt: {args.prompt}")
+    print(f"vegades: {args.vegades}")
+    print(f"temperature: {args.temperature}")
+    print()
+
+    for i in range(args.vegades):
+        try:
+            r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options={"temperature": args.temperature})
+            print(f"{i+1}. {r['response'].strip()}")
+        except Exception as e:
+            print(f"Error generant: {e}")
+
+if __name__ == "__main__":
+    main()
