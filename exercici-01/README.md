@@ -4,6 +4,8 @@
 
 **Predicció (abans de començar):** què creieu que passarà amb les respostes quan pugeu la temperatura?
 
+**La vostra predicció:** No ho sé
+
 ## Primera prova: una paraula
 
 1. Inicieu el model i fixeu la temperatura a 0:
