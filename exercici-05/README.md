@@ -48,6 +48,8 @@
 - D: 🤔 😊 👍 🔥 🤷‍♀️ 🥳 😂 ☀️ ❤️ 🫠
 - E: 😊 😂 👍 😄
 
+**Nota:** vaig repetir la configuració D i va canviar molt. A la primera sèrie (la de la taula) van sortir 10 emojis diferents i a la segona, 6: 😀 😂 👍 😄 🤪 😊. Amb temperatura alta i sense filtres, els resultats varien molt.
+
 ## Preguntes
 
 1. Ordeneu A, B i C de més a menys varietat. Per què `top_k` 2 i `top_p` 0.3 redueixen el nombre d'emojis diferents?
@@ -60,5 +62,4 @@
 
 3. Compareu les configuracions D i E. Quants emojis diferents surten a cada una? Quin és l'emoji més inesperat o amb menys sentit com a resposta, i a quina configuració ha aparegut? Per què `top_k` i `top_p` ajuden a evitar respostes sense sentit quan la temperatura és alta?
 
-   **Resposta:** A la configuració D van sortir més emojis diferents que a la E (6 contra 4). L'emoji més inesperat va ser 🤪, que va sortir a la configuració D. Els filtres `top_k` i `top_p` ajuden perquè treuen els candidats menys probables. La temperatura alta dona més oportunitats als candidats poc probables, però si els filtres ja els han tret abans, no poden sortir. Per això a la E, amb la mateixa temperatura, només van sortir emojis normals.
-
+   **Resposta:** A la configuració D van sortir més emojis diferents que a la E: 10 a la primera sèrie i 6 a la segona, contra 4 a la E. L'emoji més inesperat va ser 🤪, que va sortir a la segona sèrie de la configuració D.
