@@ -9,6 +9,8 @@ def main():
     parser.add_argument("--vegades", type=int, default=5, help="Número de vegades a generar el prompt.")
     parser.add_argument("--temperature", type=float, default=1.0, help="Temperatura per a la generació.")
     parser.add_argument("--seed", type=int, default=None, help="Llavor per a la generació.")
+    parser.add_argument("--top_k", type=int, default=None, help="top_k value")
+    parser.add_argument("--top_p", type=float, default=None, help="top_p value")
 
     if len(sys.argv) == 1:
         parser.print_help()
@@ -23,11 +25,21 @@ def main():
     if args.seed is not None:
         print(f"seed: {args.seed}")
 
+    if args.top_k is not None:
+        print(f"top_k: {args.top_k}")
+
+    if args.top_p is not None:
+        print(f"top_p: {args.top_p}")
+
     print()
 
     options = {"temperature": args.temperature}
     if args.seed is not None:
         options["seed"] = args.seed
+    if args.top_k is not None:
+        options["top_k"] = args.top_k
+    if args.top_p is not None:
+        options["top_p"] = args.top_p
 
     for i in range(args.vegades):
         try:
