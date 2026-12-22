@@ -8,6 +8,7 @@ def main():
     parser.add_argument("prompt", type=str, help="El prompt a generar.")
     parser.add_argument("--vegades", type=int, default=5, help="Número de vegades a generar el prompt.")
     parser.add_argument("--temperature", type=float, default=1.0, help="Temperatura per a la generació.")
+    parser.add_argument("--seed", type=int, default=None, help="Llavor per a la generació.")
 
     if len(sys.argv) == 1:
         parser.print_help()
@@ -18,11 +19,19 @@ def main():
     print(f"Prompt: {args.prompt}")
     print(f"vegades: {args.vegades}")
     print(f"temperature: {args.temperature}")
+
+    if args.seed is not None:
+        print(f"seed: {args.seed}")
+
     print()
+
+    options = {"temperature": args.temperature}
+    if args.seed is not None:
+        options["seed"] = args.seed
 
     for i in range(args.vegades):
         try:
-            r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options={"temperature": args.temperature})
+            r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options=options)
             print(f"{i+1}. {r['response'].strip()}")
         except Exception as e:
             print(f"Error generant: {e}")
