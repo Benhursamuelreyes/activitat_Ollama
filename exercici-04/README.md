@@ -43,4 +43,4 @@
 
 3. Compareu els vostres noms amb els d'una altra persona de la classe que hagi fet servir la mateixa llavor. Són iguals? Per què creieu que pot passar?
 
-   **Resposta:**
+   **Resposta:** No són iguals. Amb la llavor 42, a mi em va sortir «Metafísica de la Memòria Binària» i a l'altra persona, «Semàntica de les Ratlles de Miriades». Tots dos vam fer servir el mateix prompt, el mateix model i la mateixa temperatura, i a tots dos ens va sortir el mateix nom les tres vegades. Crec que la diferència pot ser perquè tenim ordinadors diferents (jo faig servir Linux amb Ollama 0.40.23), i els càlculs poden variar una mica segons el maquinari i la versió d'Ollama. La llavor repeteix la resposta al mateix ordinador, però no garanteix el mateix resultat en un altre.
