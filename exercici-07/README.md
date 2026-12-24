@@ -6,7 +6,7 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 **Predicció (abans de començar):** si el text és més llarg que el context, quina part creieu que oblidarà el model: el principi o el final?
 
-**La vostra predicció:**
+**La vostra predicció:** Crec que el model oblidarà sobretot el final del text, perquè llegeix el text des del principi i, quan s'omple el context, ja no hi cap la resta.
 
 **Model d'aquest exercici:** feu servir `gemma3:1b` (`ollama pull gemma3:1b`). Els models multimodals, com `gemma3:4b`, no poden retallar el prompt: si el text no hi cap al context, Ollama dona un error (`the prompt is longer than the context length…`) en lloc de retallar-lo. En canvi, els models només de text, com `gemma3:1b`, el retallen i en conserven només el final, que és el que volem observar.
 
@@ -59,8 +59,8 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 | Mida del text | `num_ctx` 2048 | `num_ctx` 8192 |
 | :- | :- | :- |
-| 1000 tokens | | |
-| 6000 tokens | | |
+| 1000 tokens | 1002 — Sí, recorda el codi | 1002 — Sí, recorda el codi |
+| 6000 tokens | 1027 — No: «No se coneix el codi secret.» | 5993 — Sí, recorda el codi |
 
 Un context més gran gasta més memòria RAM. Si l'ordinador va just, genereu un text de 3000 tokens i proveu `num_ctx` 2048 i 4096 en lloc de 8192. Atenció: Ollama no accepta contextos inferiors a 2048 tokens (si demaneu 512, el puja a 2048). Podeu comprovar el context real amb `ollama ps` en un altre terminal (columna `CONTEXT`).
 
@@ -70,17 +70,16 @@ Fixeu-vos que amb `num_ctx` 2048 el `prompt_eval_count` del text de 6000 tokens 
 
 1. Mireu la taula. Amb quines combinacions de mida del text i `num_ctx` recorda el codi el model i amb quines no? Quina relació hi ha entre la mida del text i `num_ctx`?
 
-   **Resposta:**
+   **Resposta:** Recorda el codi en tres casos: amb el text de 1000 tokens (tant amb 2048 com amb 8192) i amb el text de 6000 tokens amb 8192. No el recorda amb el text de 6000 tokens i 2048. La relació és que el model recorda el codi quan el text cap dins de `num_ctx`; si el text és més gran que el context, perd informació.
 
 2. Per què el model «omet» el principi del text quan aquest és més llarg que el context?
 
-   **Resposta:**
+   **Resposta:** Perquè quan el text no cap al context, Ollama el retalla i només en conserva el final. En el meu text, el codi secret era al principi i la pregunta al final. Amb `num_ctx` 2048 el model només va processar 1027 tokens dels 5993: va veure la pregunta, però no el codi, i per això no el va recordar. Això és el contrari del que havia predit.
 
 3. Quin problema pràctic us podeu trobar si feu servir un model local per resumir documents llargs?
 
-   **Resposta:**
+   **Resposta:** Si el document és més llarg que el context, el model en perd una part (el principi, com en la meva prova) i no avisa: fa el resum només amb el que li queda, i sembla que l'hagi llegit tot. Per evitar-ho, cal pujar `num_ctx` perquè el document hi càpiga.
 
 4. Si amb 2048 el model ha respost una cosa inventada o ha negat que hi hagi cap codi: per què és perillós que ho digui amb seguretat, en lloc de dir que no ho sap?
 
-   **Resposta:**
-
+   **Resposta:** Perquè si no saps la resposta correcta, no te n'adones que s'equivoca: ho diu amb tanta seguretat que et sembla veritat. Per exemple, un chatbot d'una empresa podria dir a un client que una factura no existeix, només perquè aquella part del document no li ha cabut al context. És millor que digui «no ho sé», perquè així saps que has de comprovar-ho.
